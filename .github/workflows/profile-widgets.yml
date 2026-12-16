@@ -1,0 +1,63 @@
+name: Update profile widgets
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - scripts/update-widgets.mjs
+      - .github/workflows/profile-widgets.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-widgets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Refresh cached SVG widgets
+        run: node scripts/update-widgets.mjs
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            tmp/contribution-snake.svg?palette=github-dark&color_snake=#C084FC&color_dots=#161B22,#312E81,#4F46E5,#818CF8,#A78BFA
+
+      - name: Validate generated snake and preserve last valid version
+        run: node scripts/update-widgets.mjs --snake
+
+      - name: Commit updated SVG assets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets
+          if git diff --cached --quiet; then
+            echo "SVG assets are unchanged."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile widgets"
+          git pull --rebase origin main
+          git push origin HEAD:main
