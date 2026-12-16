@@ -27,7 +27,7 @@ const cardColors = {
 
 export const widgets = [
   {
-    name: "header",
+    name: "header-banner",
     url: url("https://capsule-render.vercel.app/api", {
       type: "waving", color: "0:0D1117,55:161B22,100:818CF8", height: "220",
       section: "header", text: "Thierry Azevedo", fontColor: "A78BFA",

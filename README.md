@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg?v=2" width="100%" alt="Thierry Azevedo — Software Engineer and Tech Lead" />
+<img src="assets/header-banner.svg" width="100%" alt="Thierry Azevedo — Software Engineer and Tech Lead" />
 
 <a href="https://thierrydev499.github.io/Portifolio/"><img src="assets/typing.svg" width="100%" alt="Software engineering, applied AI, automation and enterprise integrations" /></a>
 
