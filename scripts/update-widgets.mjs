@@ -32,7 +32,7 @@ export const widgets = [
       type: "waving", color: "0:0D1117,55:161B22,100:818CF8", height: "220",
       section: "header", text: "Thierry Azevedo", fontColor: "A78BFA",
       fontSize: "44", fontAlignY: "38", animation: "fadeIn",
-      desc: "Software Engineer & Tech Lead", descAlignY: "60",
+      desc: "Software Engineer and Tech Lead", descAlignY: "60",
     }),
     expected: [/Thierry Azevedo/, /Software Engineer/],
   },
@@ -148,6 +148,9 @@ export function validateSvg(input, widget = {}) {
     /\s+on[a-z][\w:-]*\s*=/i.test(source) ||
     /\b(?:href|xlink:href)\s*=\s*["']\s*(?:javascript:|vbscript:|data:text\/html)/i.test(source)) {
     throw new Error("SVG contains active or unsupported content");
+  }
+  if (/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[\da-f]+;)/i.test(source)) {
+    throw new Error("SVG contains an invalid XML entity");
   }
   if (/(?:something went wrong|api rate limit|rate limit exceeded|deployment[_ ](?:disabled|not[_ ]found)|error fetching|temporarily unavailable|bad gateway|invalid username|could not (?:fetch|resolve)|unable to (?:fetch|resolve))/i.test(source)) {
     throw new Error("Upstream returned an error card");
