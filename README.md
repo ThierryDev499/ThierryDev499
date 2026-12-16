@@ -70,12 +70,14 @@ I build across the stack with **Python, TypeScript, React and Node.js**, combini
 
 | Domain | Proficiency | Details |
 | :--- | :--- | :--- |
-| LLM application engineering | Hands-on implementation | Model APIs, local inference with Ollama, prompt design and structured response validation. |
-| Retrieval-augmented generation | Implemented in portfolio projects | Embeddings, cosine similarity, persisted indexes, document isolation and cited source excerpts. |
-| AI agents & workflow integration | Applied engineering | Lead qualification, service-desk triage and human-reviewed drafts and assessments. |
-| Document intelligence | Implemented in portfolio projects | PDF extraction, hierarchical summarization, semantic search and traceable document answers. |
-| AI product development | Full stack delivery | React and Electron interfaces, Python and Node.js APIs, persistence and integration with business workflows. |
-| Validation & operational controls | Engineering focus | Schema validation, token-protected webhooks, bounded retries, idempotency and inspectable execution history. |
+| LLM application engineering | Hands-on development | Model APIs, Ollama, prompt design and schema-validated outputs. |
+| RAG & interactive chat | Built & tested | [RAG Agent Workspace](https://github.com/ThierryDev499/rag-agent-workspace): TXT/MD ingestion, BM25 search, cited passages and persisted conversations. |
+| AI agent orchestration | Live mode implemented | Eve coordinator, researcher and reviewer with tools scoped to selected sources — [agent implementation](https://github.com/ThierryDev499/rag-agent-workspace/tree/main/agent). |
+| WhatsApp support workflows | Adapter & workflow implementation | [WhatsApp RAG Desk](https://github.com/ThierryDev499/whatsapp-rag-desk): dashboard, RAG drafts, human approval, signed webhooks and persistent deduplication. |
+| Document intelligence | Built & tested | [AI Document Intelligence](https://github.com/ThierryDev499/ai-document-intelligence): PDF extraction, embeddings, cosine retrieval and traceable source passages. |
+| Full stack AI products | Hands-on delivery | Python/TypeScript APIs, React/Electron interfaces, SQLite and inspectable execution history. |
+
+Public demos retrieve and extract source passages. Model-driven agents and real WhatsApp messaging require explicit configuration.
 
 ---
 
