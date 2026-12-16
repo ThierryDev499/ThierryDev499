@@ -71,17 +71,36 @@ I build across the stack with **Python, TypeScript, React and Node.js**, combini
 | Domain | Proficiency | Details |
 | :--- | :--- | :--- |
 | LLM application engineering | Hands-on development | Model APIs, Ollama, prompt design and schema-validated outputs. |
+| Brand-grounded marketing workflows | Built & tested | [Brand Content Studio](https://github.com/ThierryDev499/brand-content-studio): brand-scoped RAG, four channel drafts, identity-based SVG visuals, exact-version review and source-traceable exports. |
 | RAG & interactive chat | Built & tested | [RAG Agent Workspace](https://github.com/ThierryDev499/rag-agent-workspace): TXT/MD ingestion, BM25 search, cited passages and persisted conversations. |
 | AI agent orchestration | Live mode implemented | Eve coordinator, researcher and reviewer with tools scoped to selected sources — [agent implementation](https://github.com/ThierryDev499/rag-agent-workspace/tree/main/agent). |
 | WhatsApp support workflows | Adapter & workflow implementation | [WhatsApp RAG Desk](https://github.com/ThierryDev499/whatsapp-rag-desk): dashboard, RAG drafts, human approval, signed webhooks and persistent deduplication. |
 | Document intelligence | Built & tested | [AI Document Intelligence](https://github.com/ThierryDev499/ai-document-intelligence): PDF extraction, embeddings, cosine retrieval and traceable source passages. |
 | Full stack AI products | Hands-on delivery | Python/TypeScript APIs, React/Electron interfaces, SQLite and inspectable execution history. |
 
-Public demos retrieve and extract source passages. Model-driven agents and real WhatsApp messaging require explicit configuration.
+Public demos use source retrieval, passage extraction and, in Brand Content Studio, deterministic writing templates. Optional Eve agents require explicit model configuration; real WhatsApp messaging requires a separately configured live adapter.
 
 ---
 
 ## Featured Projects
+
+<details>
+<summary><strong>Brand Content Studio — Brand-Grounded Drafts, Visuals & Review</strong></summary>
+
+A brand-identity workspace that turns company knowledge and a campaign brief into editable Instagram, LinkedIn, WhatsApp and Facebook drafts with matching visuals and visible source evidence.
+
+| Dimension | Engineering details |
+| :--- | :--- |
+| **Stack** | JavaScript, TypeScript, Node.js, Eve, a shared BM25 retrieval engine and code-native SVG rendering. |
+| **Scale** | Local single-user workspace with multiple fictional brand kits, brand-scoped TXT/MD knowledge and a browser-only interactive demo. |
+| **Performance** | One shared command engine serves browser and backend workflows; ranked retrieval selects bounded source passages for each campaign. |
+| **Security** | Brand-scoped sources, escaped SVG text, source-ID and numeric-claim checks, measured text contrast and exact-version approval of copy and visuals. |
+| **Impact** | Makes four-channel drafting, human review, local editorial planning and source-traceable content exports inspectable in one workspace. |
+| **Repository** | [Explore brand-content-studio](https://github.com/ThierryDev499/brand-content-studio) · [Try the interactive demo](https://thierrydev499.github.io/brand-content-studio/) |
+
+The public demo performs real retrieval and combines source passages with deterministic writing templates; it does not run an LLM. Optional Eve coordinator, copywriter and reviewer agents require explicit model configuration. Editing a draft or changing brand identity invalidates approval. Reviewed exports include channel copy, SVG masters and a provenance manifest for downstream workflows; editorial dates are local plans, and the application does not publish or send to social platforms.
+
+</details>
 
 <details>
 <summary><strong>RAG Agent Workspace — Evidence-First Knowledge Chat</strong></summary>
