@@ -82,6 +82,42 @@ I build across the stack with **Python, TypeScript, React and Node.js**, combini
 ## Featured Projects
 
 <details>
+<summary><strong>RAG Agent Workspace — Evidence-First Knowledge Chat</strong></summary>
+
+An interactive document workspace with cited answers, inspectable retrieval and an optional coordinator/researcher/reviewer agent workflow.
+
+| Dimension | Engineering details |
+| :--- | :--- |
+| **Stack** | JavaScript, TypeScript, Node.js, Eve and a shared BM25 retrieval engine. |
+| **Scale** | Single-user workspace with bounded TXT/MD ingestion, persisted conversations and a browser-only public demo. |
+| **Performance** | Overlapping chunks, ranked retrieval, a relative relevance floor and measured execution steps. |
+| **Security** | Text-only rendering, source-ID validation, scoped agent tools and explicitly configured live inference. |
+| **Impact** | Lets reviewers add knowledge, ask questions and open the passages used in each response. |
+| **Repository** | [Explore rag-agent-workspace](https://github.com/ThierryDev499/rag-agent-workspace) · [Try the interactive demo](https://thierrydev499.github.io/rag-agent-workspace/) |
+
+The public demo performs real lexical retrieval and extracts source passages without a model. The optional live backend defines three Eve agents with tools restricted to authorized sources. Retrieval, persistence and live-adapter behavior are covered by automated checks; no paid model call is required to explore the demo.
+
+</details>
+
+<details>
+<summary><strong>WhatsApp RAG Desk — Human-Reviewed Support Workspace</strong></summary>
+
+A support inbox and dashboard combining knowledge retrieval, cited reply drafts, operator review, handoff and an auditable outbox.
+
+| Dimension | Engineering details |
+| :--- | :--- |
+| **Stack** | TypeScript, Eve, Node.js SQLite, lexical retrieval and the WhatsApp Business Cloud API adapter. |
+| **Scale** | Single-operator demonstration with six fictional conversations, seven knowledge articles and persisted workflow records. |
+| **Performance** | Deferred inbound processing, persistent message deduplication and dashboard metrics derived from stored records. |
+| **Security** | Raw-body webhook HMAC, WABA/phone-ID checks, exact-text approval and disabled-by-default external sending. |
+| **Impact** | Makes the path from customer question to source-backed draft, human approval and response history inspectable. |
+| **Repository** | [Explore whatsapp-rag-desk](https://github.com/ThierryDev499/whatsapp-rag-desk) · [Try the interactive demo](https://thierrydev499.github.io/whatsapp-rag-desk/) |
+
+The public demo uses fictional customers, extractive drafts and a simulated outbox. The separate live adapter implements signed ingress and an approved-send path within a verified customer-service window; connecting a real number requires the operator's own Meta configuration. No real WhatsApp message or paid model request is made by the demo.
+
+</details>
+
+<details>
 <summary><strong>Simplea Sales AI — AI-Assisted Commercial Workspace</strong></summary>
 
 A desktop CRM that brings lead pipelines, company knowledge and AI-assisted sales conversations into one workspace.
