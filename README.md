@@ -221,10 +221,10 @@ A local qualification workflow for structured assessments, suggested next action
 | **Scale** | Local B2B demonstration with fictional leads and a simulated CRM destination. |
 | **Performance** | Idempotent webhook receipt, repeatable CRM upserts and persisted qualification history. |
 | **Security** | Token-authenticated webhooks; dedicated name, email and phone fields are excluded from model requests. |
-| **Impact** | Makes scoring criteria, rationale and recommended commercial actions available for review. |
+| **Impact** | Compares the latest two assessments of the same lead, including criterion deltas, model/rubric metadata and the previous rationale and suggested action. |
 | **Repository** | [Explore ai-lead-qualifier](https://github.com/ThierryDev499/ai-lead-qualifier) |
 
-The project connects structured AI output with a deterministic integration workflow. Qualification scores are explicit heuristics, rather than calibrated conversion probabilities.
+The project connects structured AI output with a deterministic integration workflow. Qualification scores are explicit heuristics, rather than calibrated conversion probabilities. Comparison deltas require the same known scoring rubric; a changed score describes assessment variation, not a measured improvement.
 
 </details>
 
